@@ -1,552 +1,1072 @@
 /* ============================================
-   Song.aspx - SquareSpace Lexington inspired
+   Song.aspx - SquareSpace "Lexington" Fluid replica
+   Terracotta + mustard yellow / geometric cut-outs
    Dilan Real - PoliMusic V3
    ============================================ */
 
+/* Nunito Sans (headings, bold) + Jost (body/UI) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Jost:wght@300;400;500;600&display=swap');
+
 :root {
-    --sq-bg: #FAF9F7;
-    --sq-bg-dark: #1A1A1A;
-    --sq-text: #1A1A1A;
-    --sq-text-light: #F5F5F3;
-    --sq-muted: #6B6B6B;
-    --sq-accent: #C4956C;
-    --sq-accent-dark: #A87A52;
-    --sq-border: #E8E6E1;
-    --sq-card-bg: #FFFFFF;
-    --sq-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    --sq-shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
-    --sq-radius: 2px;
-    --sq-transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    /* Lexington palette */
+    --lx-terracotta: #E2603F;
+    --lx-terracotta-dark: #C24A2D;
+    --lx-yellow: #F5D547;
+    --lx-yellow-soft: #FAE8A0;
+    --lx-cream: #FDF6EC;
+    --lx-paper: #FFFFFF;
+    --lx-ink: #2B2118;
+
+    --lx-transition: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    --lx-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* === Reset & Base === */
-.song-page {
-    background: var(--sq-bg);
-    min-height: 100vh;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    color: var(--sq-text);
+/* ===== BASE ===== */
+body {
+    background: var(--lx-terracotta) !important;
+    overflow-x: hidden;
+}
+
+body .container.body-content {
+    max-width: none;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body .container.body-content > hr,
+body .container.body-content > footer {
+    display: none;
+}
+
+.song-page,
+body {
+    font-family: 'Jost', 'Helvetica Neue', sans-serif;
+    color: var(--lx-ink);
     -webkit-font-smoothing: antialiased;
 }
 
-.song-page * {
-    box-sizing: border-box;
-}
-
-/* === Hero Section === */
-.song-hero {
-    position: relative;
-    padding: 120px 0 80px 0;
-    text-align: center;
-    overflow: hidden;
-}
-
-.song-hero::before {
-    content: '';
+/* ===== NAVBAR: transparent, over hero ===== */
+body .navbar.navbar-expand-sm {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, #1A1A1A 0%, #2D2418 50%, #1A1A1A 100%);
-    z-index: -1;
+    z-index: 1100;
+    background: transparent !important;
+    padding-top: 14px;
+    padding-bottom: 14px;
 }
 
-.song-hero-content {
-    max-width: 900px;
+body .navbar .container {
+    max-width: 1320px;
+}
+
+body .navbar .navbar-brand {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--lx-yellow) !important;
+    letter-spacing: -0.5px;
+    text-transform: none;
+}
+
+body .navbar .nav-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-transform: none;
+    transition: color 0.3s ease;
+}
+
+body .navbar .nav-link:hover,
+body .navbar .nav-link:focus {
+    color: var(--lx-yellow) !important;
+}
+
+body .navbar .nav-link.active,
+body .navbar .nav-link[aria-current="page"] {
+    color: var(--lx-yellow) !important;
+}
+
+/* ===== HERO ===== */
+.song-hero {
+    position: relative;
+    padding: 150px 40px 90px;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.song-hero-inner {
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 0 20px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.song-hero-copy {
+    position: relative;
+    z-index: 3;
 }
 
 .song-hero-eyebrow {
-    font-size: 11px;
-    letter-spacing: 2.5px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--sq-accent);
-    font-weight: 600;
-    margin-bottom: 20px;
+    color: var(--lx-yellow-soft);
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: lxFadeUp 0.7s var(--lx-ease) 0.15s forwards;
 }
 
 .song-hero-title {
-    font-size: 48px;
-    font-weight: 300;
-    letter-spacing: -1px;
-    color: var(--sq-text-light);
-    line-height: 1.1;
-    margin-bottom: 20px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 8.5vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: var(--lx-yellow);
+    margin: 0 0 26px;
+    opacity: 0;
+    animation: lxFadeUp 0.8s var(--lx-ease) 0.3s forwards;
 }
 
-.song-hero-subtitle {
+.song-hero-title .thin {
+    display: block;
+    font-size: 0.42em;
+    letter-spacing: -0.5px;
+    margin-top: 8px;
+    color: var(--lx-paper);
+    font-weight: 800;
+}
+
+.song-hero-desc {
+    font-family: 'Jost', sans-serif;
     font-size: 16px;
-    color: rgba(245,245,243,0.6);
     font-weight: 300;
-    line-height: 1.6;
-    max-width: 600px;
-    margin: 0 auto;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 420px;
+    margin: 0 0 30px;
+    opacity: 0;
+    animation: lxFadeUp 0.8s var(--lx-ease) 0.45s forwards;
 }
 
 .song-hero-student {
-    margin-top: 30px;
     display: inline-block;
-    padding: 8px 24px;
-    border: 1px solid rgba(196,149,108,0.4);
-    border-radius: 50px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
     font-size: 13px;
-    color: var(--sq-accent);
-    letter-spacing: 1px;
-}
-
-/* === Student Badge (visible for screenshot) === */
-.song-student-badge {
-    position: fixed;
-    top: 80px;
-    right: 30px;
-    z-index: 999;
-    background: var(--sq-card-bg);
-    box-shadow: var(--sq-shadow);
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-size: 13px;
-    color: var(--sq-text);
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.song-student-badge .dot {
-    width: 8px;
-    height: 8px;
-    background: var(--sq-accent);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-}
-
-/* === Section Title === */
-.song-section {
-    padding: 60px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.song-section-header {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.song-section-eyebrow {
-    font-size: 11px;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--sq-muted);
-    font-weight: 600;
-    margin-bottom: 12px;
+    color: var(--lx-terracotta);
+    background: var(--lx-yellow);
+    padding: 11px 26px;
+    border-radius: 999px;
+    opacity: 0;
+    animation: lxFadeUp 0.8s var(--lx-ease) 0.6s forwards;
+    transition: transform 0.35s var(--lx-ease), box-shadow 0.35s var(--lx-ease);
 }
 
-.song-section-title {
-    font-size: 36px;
-    font-weight: 300;
-    color: var(--sq-text);
-    letter-spacing: -0.5px;
+.song-hero-student:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
 }
 
-/* === Song Grid === */
-.song-grid {
+@keyframes lxFadeUp {
+    0% { opacity: 0; transform: translateY(28px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero image: geometric cut-out with one rounded corner (Lexington signature) */
+.song-hero-figure {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: lxFadeIn 1s var(--lx-ease) 0.35s forwards;
+}
+
+@keyframes lxFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.song-hero-figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 0 0 0 50%;
+    border-bottom-left-radius: 48%;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22);
+    transform: scale(1.02);
+    transition: transform 1s var(--lx-ease);
+}
+
+.song-hero-figure:hover img {
+    transform: scale(1.06);
+}
+
+/* Yellow blob behind the hero image */
+.song-hero-figure::before {
+    content: '';
+    position: absolute;
+    top: -26px;
+    right: -26px;
+    width: 46%;
+    height: 46%;
+    background: var(--lx-yellow);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* ===== FEATURE ROW: title left, paragraph right ===== */
+.song-intro {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 40px 40px 90px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: start;
+}
+
+.song-intro-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(34px, 4.6vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -1.2px;
+    text-transform: uppercase;
+    color: var(--lx-yellow);
+    margin: 0;
+}
+
+.song-intro-title .lead {
+    display: block;
+}
+
+.song-intro-title .sub {
+    display: block;
+    font-size: 0.72em;
+    margin-top: 6px;
+}
+
+.song-intro-text {
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    padding-top: 12px;
+}
+
+/* ===== DIAGONAL MARQUEE (the Lexington signature) ===== */
+.song-marquee-band {
+    position: relative;
+    padding: 40px 0;
+    overflow: hidden;
+    transform: rotate(-11deg) scale(1.25);
+    transform-origin: center;
+    margin: 10px -12% 60px -12%;
+    background: var(--lx-terracotta-dark);
+    z-index: 4;
+}
+
+.song-marquee-band .song-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    animation: lxMarquee 22s linear infinite;
+    will-change: transform;
+}
+
+.song-marquee-band .song-marquee-track span {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 3vw, 38px);
+    color: var(--lx-yellow);
+    padding: 0 22px;
+    white-space: nowrap;
+    display: inline-block;
+    letter-spacing: -0.3px;
+}
+
+.song-marquee-band .song-marquee-track .dot {
+    color: var(--lx-yellow);
+    font-size: clamp(16px, 2vw, 26px);
+    padding: 0 6px;
+    display: inline-block;
+}
+
+@keyframes lxMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ===== BIG CENTERED STATEMENT ===== */
+.song-statement {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 40px 70px;
+    text-align: center;
+}
+
+.song-statement-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(38px, 6.4vw, 82px);
+    line-height: 1;
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+    color: var(--lx-yellow);
+    margin: 0;
+}
+
+/* ===== SONG CARDS (horizontal scroll with arrows) ===== */
+.song-catalog {
+    position: relative;
+    padding: 20px 0 90px;
+}
+
+.song-catalog-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.song-catalog-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: 30px;
     margin-bottom: 40px;
 }
 
+.song-catalog-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    color: var(--lx-yellow);
+    margin: 0;
+}
+
+.song-catalog-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 10px;
+}
+
+/* Carousel */
+.song-carousel {
+    position: relative;
+}
+
+.song-carousel-track {
+    display: flex;
+    gap: 26px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 18px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.song-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Arrows (Lexington uses ‹ › on the sides) */
+.song-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 12;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: var(--lx-yellow);
+    color: var(--lx-terracotta);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s var(--lx-ease), box-shadow 0.35s var(--lx-ease), opacity 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.song-arrow:hover {
+    transform: translateY(-50%) scale(1.12);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+}
+
+.song-arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.song-arrow--prev { left: -8px; }
+.song-arrow--next { right: -8px; }
+
+/* The card */
 .song-card {
-    background: var(--sq-card-bg);
-    border-radius: var(--sq-radius);
-    overflow: hidden;
-    box-shadow: var(--sq-shadow);
-    transition: var(--sq-transition);
-    border: 1px solid var(--sq-border);
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    background: var(--lx-paper);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.45s var(--lx-ease), box-shadow 0.45s var(--lx-ease);
+    opacity: 0;
+    transform: translateY(36px);
+}
+
+.song-card.reveal {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .song-card:hover {
-    box-shadow: var(--sq-shadow-hover);
-    transform: translateY(-4px);
+    transform: translateY(-8px);
+    box-shadow: 0 26px 54px rgba(0, 0, 0, 0.2);
 }
 
-.song-card-cover {
+/* Card image on cream surface, like the Lexington product shots */
+.song-card-art {
     position: relative;
-    height: 180px;
-    background: linear-gradient(135deg, var(--sq-accent) 0%, var(--sq-accent-dark) 100%);
+    aspect-ratio: 1 / 1.12;
+    background: var(--lx-cream);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
 }
 
-.song-card-cover::before {
+.song-card-art::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><g fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"><circle cx="30" cy="30" r="10"/><circle cx="30" cy="30" r="20"/><circle cx="30" cy="30" r="28"/></g></svg>');
-    background-size: cover;
-    opacity: 0.5;
+    inset: 0;
+    background:
+        radial-gradient(circle at 30% 26%, rgba(245, 213, 71, 0.3) 0%, transparent 46%),
+        radial-gradient(circle at 74% 74%, rgba(226, 96, 63, 0.2) 0%, transparent 44%);
 }
 
-.song-card-cover-icon {
+.song-card-art img {
     position: relative;
-    z-index: 1;
-    width: 50px;
-    height: 50px;
-    background: rgba(255,255,255,0.15);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--lx-ease);
+}
+
+.song-card:hover .song-card-art img {
+    transform: scale(1.06);
+}
+
+.song-card-index {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 3;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lx-terracotta);
+    background: var(--lx-yellow);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.song-card-play {
+    position: absolute;
+    z-index: 4;
+    width: 62px;
+    height: 62px;
     border-radius: 50%;
-    backdrop-filter: blur(10px);
+    border: none;
+    background: var(--lx-yellow);
+    color: var(--lx-terracotta);
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: var(--sq-transition);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s var(--lx-ease), background 0.3s ease;
 }
 
-.song-card-cover-icon:hover {
-    background: rgba(255,255,255,0.25);
-    transform: scale(1.1);
+.song-card-play:hover {
+    transform: scale(1.14);
 }
 
-.song-card-cover-icon svg {
-    width: 20px;
-    height: 20px;
-    fill: white;
+.song-card-play svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
     margin-left: 3px;
 }
 
-.song-card-cover.playing .song-card-cover-icon {
-    background: rgba(255,255,255,0.3);
+.song-card-play.playing svg {
+    margin-left: 0;
 }
 
 .song-card-body {
-    padding: 24px;
+    padding: 24px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .song-card-title {
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--sq-text);
-    margin-bottom: 6px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.song-card-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 21px;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+    color: var(--lx-terracotta);
+    margin: 0 0 6px;
 }
 
 .song-card-plays {
-    font-size: 12px;
-    color: var(--sq-muted);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--lx-terracotta);
+    opacity: 0.85;
+    margin: 0 0 18px;
 }
 
-.song-card-id {
-    font-size: 11px;
-    color: var(--sq-muted);
-    opacity: 0.5;
-    letter-spacing: 1px;
-}
-
-/* === Audio Player Bar === */
-.song-player {
-    background: rgba(26,26,26,0.03);
-    border-radius: var(--sq-radius);
-    padding: 14px 16px;
+.song-card-player {
+    margin-top: auto;
     display: flex;
     align-items: center;
     gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(226, 96, 63, 0.18);
 }
 
-.song-player-play {
+.song-card-player-btn {
     flex-shrink: 0;
     width: 36px;
     height: 36px;
     border-radius: 50%;
     border: none;
-    background: var(--sq-text);
-    color: white;
+    background: var(--lx-terracotta);
+    color: var(--lx-yellow);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: var(--sq-transition);
     padding: 0;
+    transition: transform 0.3s var(--lx-ease), background 0.3s ease;
 }
 
-.song-player-play:hover {
-    background: var(--sq-accent);
-    transform: scale(1.05);
+.song-card-player-btn:hover {
+    transform: scale(1.1);
+    background: var(--lx-terracotta-dark);
 }
 
-.song-player-play svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-}
-
-.song-player-play.playing svg {
-    margin-left: 0;
-}
-
-.song-player-progress {
-    flex-grow: 1;
-    height: 4px;
-    background: var(--sq-border);
-    border-radius: 2px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-}
-
-.song-player-progress-fill {
-    height: 100%;
-    background: var(--sq-accent);
-    border-radius: 2px;
-    width: 0%;
-    transition: width 0.1s linear;
-}
-
-.song-player-time {
-    flex-shrink: 0;
-    font-size: 11px;
-    color: var(--sq-muted);
-    font-variant-numeric: tabular-nums;
-    min-width: 70px;
-    text-align: right;
-}
-
-/* === Table View (GridView styling) === */
-.song-table-wrapper {
-    overflow-x: auto;
-    margin-bottom: 40px;
-    background: var(--sq-card-bg);
-    border-radius: var(--sq-radius);
-    box-shadow: var(--sq-shadow);
-    border: 1px solid var(--sq-border);
-}
-
-.song-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-.song-table thead {
-    background: var(--sq-bg);
-}
-
-.song-table thead th {
-    padding: 16px 20px;
-    text-align: left;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--sq-muted);
-    font-weight: 600;
-    border-bottom: 2px solid var(--sq-border);
-}
-
-.song-table thead th:first-child {
-    width: 50px;
-    text-align: center;
-}
-
-.song-table thead th:last-child {
-    width: 200px;
-}
-
-.song-table tbody tr {
-    border-bottom: 1px solid var(--sq-border);
-    transition: var(--sq-transition);
-}
-
-.song-table tbody tr:last-child {
-    border-bottom: none;
-}
-
-.song-table tbody tr:hover {
-    background: rgba(196,149,108,0.03);
-}
-
-.song-table tbody td {
-    padding: 16px 20px;
-    color: var(--sq-text);
-    vertical-align: middle;
-}
-
-.song-table tbody td:first-child {
-    text-align: center;
-    color: var(--sq-muted);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.song-table-song-name {
-    font-weight: 500;
-    font-size: 15px;
-}
-
-.song-table-plays {
-    color: var(--sq-muted);
-    font-size: 13px;
-}
-
-.song-table-play-cell {
-    min-width: 200px;
-}
-
-/* Inline player in table */
-.song-inline-player {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.song-inline-player-btn {
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: var(--sq-text);
-    color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--sq-transition);
-    padding: 0;
-}
-
-.song-inline-player-btn:hover {
-    background: var(--sq-accent);
-    transform: scale(1.05);
-}
-
-.song-inline-player-btn svg {
+.song-card-player-btn svg {
     width: 12px;
     height: 12px;
     fill: currentColor;
 }
 
-.song-inline-player-btn.playing {
-    background: var(--sq-accent);
+.song-card-player-btn.playing {
+    background: var(--lx-yellow);
+    color: var(--lx-terracotta);
 }
 
-.song-inline-player-track {
-    flex-grow: 1;
-    height: 3px;
-    background: var(--sq-border);
-    border-radius: 2px;
+.song-card-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(226, 96, 63, 0.16);
+    border-radius: 999px;
     position: relative;
     overflow: hidden;
     cursor: pointer;
 }
 
+.song-card-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--lx-terracotta);
+    border-radius: 999px;
+    transition: width 0.1s linear;
+}
+
+.song-card-time {
+    flex-shrink: 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: var(--lx-terracotta);
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+    min-width: 62px;
+    text-align: right;
+}
+
+/* ===== TABLE VIEW (GridView style) ===== */
+.song-table-section {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px 90px;
+}
+
+.song-view-toggle {
+    display: inline-flex;
+    border: 2px solid var(--lx-yellow);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.song-view-toggle button {
+    padding: 9px 24px;
+    border: none;
+    background: transparent;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-yellow);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.song-view-toggle button.active {
+    background: var(--lx-yellow);
+    color: var(--lx-terracotta);
+}
+
+.song-table-wrapper {
+    overflow-x: auto;
+    background: var(--lx-paper);
+}
+
+.song-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+}
+
+.song-table thead th {
+    padding: 18px 24px;
+    text-align: left;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lx-paper);
+    background: var(--lx-terracotta);
+    border: none;
+}
+
+.song-table thead th:first-child { width: 70px; text-align: center; }
+.song-table thead th:last-child { width: 240px; }
+
+.song-table tbody tr {
+    border-bottom: 1px solid rgba(226, 96, 63, 0.14);
+    transition: background 0.3s ease;
+}
+
+.song-table tbody tr:hover { background: var(--lx-cream); }
+
+.song-table tbody td {
+    padding: 16px 24px;
+    color: var(--lx-terracotta);
+    vertical-align: middle;
+}
+
+.song-table tbody td:first-child {
+    text-align: center;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.song-table-song-name {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--lx-terracotta);
+}
+
+.song-table-plays {
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: var(--lx-terracotta);
+    opacity: 0.8;
+}
+
+.song-inline-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.song-inline-player-btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--lx-terracotta);
+    color: var(--lx-yellow);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: transform 0.3s var(--lx-ease);
+}
+
+.song-inline-player-btn:hover { transform: scale(1.1); }
+
+.song-inline-player-btn svg { width: 13px; height: 13px; fill: currentColor; }
+
+.song-inline-player-btn.playing { background: var(--lx-yellow); color: var(--lx-terracotta); }
+
+.song-inline-player-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(226, 96, 63, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
 .song-inline-player-fill {
     height: 100%;
-    background: var(--sq-accent);
-    border-radius: 2px;
     width: 0%;
+    background: var(--lx-terracotta);
+    border-radius: 999px;
     transition: width 0.1s linear;
 }
 
 .song-inline-player-time {
     flex-shrink: 0;
+    font-family: 'Jost', sans-serif;
     font-size: 11px;
-    color: var(--sq-muted);
+    color: var(--lx-terracotta);
+    opacity: 0.7;
     font-variant-numeric: tabular-nums;
-    min-width: 65px;
+    min-width: 68px;
     text-align: right;
 }
 
-/* === Footer Section === */
-.song-footer-section {
-    background: var(--sq-bg-dark);
-    padding: 60px 20px;
+/* ===== FULL-WIDTH PHOTO BAND + INVERSE PANEL ===== */
+.song-photo-band {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto 0;
+    padding: 0 40px;
+}
+
+.song-photo-band img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+}
+
+.song-inverse {
+    background: var(--lx-yellow);
+    padding: 60px 40px;
     text-align: center;
-    margin-top: 60px;
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
 }
 
-.song-footer-title {
-    font-size: 24px;
-    font-weight: 300;
-    color: var(--sq-text-light);
-    margin-bottom: 12px;
+.song-inverse-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(30px, 4.6vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    color: var(--lx-terracotta);
+    margin: 0 0 16px;
 }
 
-.song-footer-text {
+.song-inverse-text {
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--lx-terracotta);
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* ===== THREE COLUMN GRID ===== */
+.song-columns {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.song-column-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--lx-yellow);
+    margin: 0 0 10px;
+}
+
+.song-column-link {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
     font-size: 14px;
-    color: rgba(245,245,243,0.5);
+    color: var(--lx-yellow);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-bottom: 22px;
+    transition: color 0.3s ease;
+}
+
+.song-column-link:hover { color: var(--lx-paper); }
+
+.song-column-figure {
+    overflow: hidden;
+    border-radius: 0 0 0 46%;
+    aspect-ratio: 4 / 3;
+}
+
+.song-column-figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--lx-ease);
+}
+
+.song-column-figure:hover img { transform: scale(1.07); }
+
+/* ===== ABOUT: circular image + marquee footer ===== */
+.song-about {
+    position: relative;
+    padding: 40px 0 0;
+    overflow: hidden;
+}
+
+.song-about-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px 90px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 70px;
+    align-items: center;
+}
+
+.song-about-title {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(38px, 5.6vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+    color: var(--lx-yellow);
+    margin: 0 0 20px;
+}
+
+.song-about-text {
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
     font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 460px;
+    margin: 0 0 28px;
 }
 
-.song-footer-credit {
-    margin-top: 24px;
+.song-about-name {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lx-terracotta);
+    background: var(--lx-yellow);
+    padding: 10px 24px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.song-about-circle {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22);
+}
+
+.song-about-circle img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    transition: transform 1s var(--lx-ease);
+}
+
+.song-about-circle:hover img { transform: scale(1.05); }
+
+/* Horizontal marquee at the very bottom (Lexington footer) */
+.song-footer-marquee {
+    background: var(--lx-terracotta);
+    padding: 26px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.song-footer-marquee .song-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    animation: lxMarquee 30s linear infinite;
+}
+
+.song-footer-marquee .song-marquee-track span {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(24px, 4vw, 48px);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    color: var(--lx-yellow);
+    padding: 0 26px;
+    display: inline-block;
+}
+
+/* ===== STUDENT BADGE (fixed, for screenshots) ===== */
+.song-student-badge {
+    position: fixed;
+    top: 78px;
+    right: 22px;
+    z-index: 1200;
+    background: var(--lx-yellow);
+    color: var(--lx-terracotta);
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
     font-size: 12px;
-    color: var(--sq-accent);
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 9px 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
 }
 
-/* === Responsive === */
-@media (max-width: 768px) {
-    .song-hero-title {
-        font-size: 32px;
-    }
+.song-student-badge .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--lx-terracotta);
+    border-radius: 50%;
+    animation: lxPulse 2s infinite;
+}
 
-    .song-section-title {
-        font-size: 26px;
-    }
+@keyframes lxPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+}
 
-    .song-grid {
+/* ===== HIDDEN ===== */
+.song-hidden { display: none !important; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .song-hero-inner,
+    .song-intro,
+    .song-about-inner {
         grid-template-columns: 1fr;
     }
 
-    .song-student-badge {
-        top: 70px;
-        right: 15px;
-        font-size: 11px;
-        padding: 8px 14px;
-    }
+    .song-hero-inner { gap: 40px; }
+    .song-about-inner { gap: 40px; }
 
-    .song-table-play-cell {
-        min-width: 150px;
-    }
+    .song-hero-figure { order: -1; }
+    .song-hero-figure img { aspect-ratio: 4 / 3; }
 
-    .song-section {
-        padding: 40px 15px;
-    }
+    .song-columns { grid-template-columns: 1fr 1fr; }
+
+    .song-arrow { width: 42px; height: 42px; font-size: 20px; }
+    .song-arrow--prev { left: 0; }
+    .song-arrow--next { right: 0; }
 }
 
-@media (max-width: 480px) {
-    .song-hero {
-        padding: 80px 0 50px 0;
+@media (max-width: 640px) {
+    .song-hero { padding: 120px 20px 60px; }
+    .song-hero-inner,
+    .song-intro,
+    .song-catalog-inner,
+    .song-table-section,
+    .song-columns,
+    .song-photo-band,
+    .song-about-inner {
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
-    .song-hero-title {
-        font-size: 26px;
+    .song-columns { grid-template-columns: 1fr; gap: 32px; }
+
+    .song-card { flex: 0 0 280px; }
+
+    .song-student-badge { top: 66px; right: 12px; font-size: 10px; padding: 7px 13px; }
+
+    .song-marquee-band { transform: rotate(-8deg) scale(1.35); margin-bottom: 40px; }
+
+    .song-photo-band img { aspect-ratio: 4 / 3; }
+
+    .song-inverse { padding: 44px 20px; }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+    .song-marquee-band .song-marquee-track,
+    .song-footer-marquee .song-marquee-track {
+        animation: none;
     }
 
-    .song-table thead th:last-child {
-        width: 140px;
-    }
-
-    .song-table tbody td {
-        padding: 12px 14px;
+    .song-hero-eyebrow,
+    .song-hero-title,
+    .song-hero-desc,
+    .song-hero-student,
+    .song-hero-figure,
+    .song-card {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
     }
 }

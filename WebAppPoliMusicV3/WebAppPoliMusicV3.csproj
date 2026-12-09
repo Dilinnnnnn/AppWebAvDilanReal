@@ -130,6 +130,9 @@
     <Content Include="PlaylistImages\playlist3.png" />
     <Content Include="PlaylistImages\playlist4.png" />
     <Content Include="PlaylistImages\playlist5.png" />
+    <Content Include="PlaylistImages\song-hero.jpg" />
+    <Content Include="PlaylistImages\song-feature.jpg" />
+    <Content Include="PlaylistImages\song-about.jpg" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />

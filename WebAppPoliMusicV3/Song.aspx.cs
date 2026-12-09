@@ -27,7 +27,7 @@ namespace WebAppPoliMusicV3
         }
 
         /// <summary>
-        /// Load all songs from the database through BLL and bind them to the Repeater.
+        /// Load all songs from the database through BLL and bind them to both Repeaters (grid and table).
         /// </summary>
         private void LoadSongs()
         {
@@ -36,12 +36,20 @@ namespace WebAppPoliMusicV3
             {
                 BLL.PoliMusicV3.Song bllSong = new BLL.PoliMusicV3.Song(strConnString);
                 List<EntityLayer.PoliMusicV3.Song> songs = bllSong.ReadSongs();
+
+                // Bind to grid view Repeater
+                rptSongsGrid.DataSource = songs;
+                rptSongsGrid.DataBind();
+
+                // Bind to table view Repeater
                 rptSongs.DataSource = songs;
                 rptSongs.DataBind();
             }
             catch (Exception ex)
             {
-                // If there is an error, show empty list
+                // If there is an error, show empty lists
+                rptSongsGrid.DataSource = null;
+                rptSongsGrid.DataBind();
                 rptSongs.DataSource = null;
                 rptSongs.DataBind();
             }
