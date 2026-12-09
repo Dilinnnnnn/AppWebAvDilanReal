@@ -1,6 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Net;
+using System.Threading.Tasks;
 using System.Web.UI;
+using Newtonsoft.Json;
 
 namespace WebAppPoliMusicV4
 {
@@ -17,14 +22,62 @@ namespace WebAppPoliMusicV4
                 }
                 catch (Exception ex)
                 {
-                    litError.Text = "<div class=\"alert alert-danger\">"
-                        + "No se pudo conectar con el servicio SOAP: "
-                        + Server.HtmlEncode(ex.Message)
-                        + ". Verifique que WebServicePoliMusicV4 esté ejecutándose en "
-                        + "http://localhost:44381/WebServiceSong.asmx"
-                        + "</div>";
+                    ShowError("No se pudieron cargar los datos SOAP: " + ex.Message);
+                }
+
+                RegisterAsyncTask(new PageAsyncTask(LoadSongsRestJsonAsync));
+            }
+        }
+
+        private async Task LoadSongsRestJsonAsync()
+        {
+            string apiSongUrl = ConfigurationManager.AppSettings["ApiSongUrl"];
+            Uri apiUri;
+            if (!Uri.TryCreate(apiSongUrl, UriKind.Absolute, out apiUri) ||
+                (apiUri.Scheme != Uri.UriSchemeHttp && apiUri.Scheme != Uri.UriSchemeHttps))
+            {
+                ShowError("La configuración ApiSongUrl no contiene una URL HTTP o HTTPS válida.");
+                return;
+            }
+
+            try
+            {
+                using (WebClient client = new WebClient())
+                {
+                    client.Headers[HttpRequestHeader.Accept] = "application/json";
+                    string json = await client.DownloadStringTaskAsync(apiUri);
+                    List<ServiceReferenceSong.Song> songs =
+                        JsonConvert.DeserializeObject<List<ServiceReferenceSong.Song>>(json);
+                    if (songs == null)
+                    {
+                        throw new JsonSerializationException("La API REST devolvió una respuesta JSON vacía o inválida.");
+                    }
+
+                    gridViewSongRestXml.DataSource = songs;
+                    gridViewSongRestXml.DataBind();
                 }
             }
+            catch (WebException ex)
+            {
+                using (HttpWebResponse response = ex.Response as HttpWebResponse)
+                {
+                    string details = response == null
+                        ? ex.Message
+                        : "HTTP " + (int)response.StatusCode + " " + response.StatusDescription;
+                    ShowError("No se pudo obtener la respuesta de la API REST: " + details);
+                }
+            }
+            catch (JsonException ex)
+            {
+                ShowError("No se pudo interpretar la respuesta JSON de la API REST: " + ex.Message);
+            }
+        }
+
+        private void ShowError(string message)
+        {
+            litError.Text += "<div class=\"alert alert-danger\">"
+                + Server.HtmlEncode(message)
+                + "</div>";
         }
 
         private void BindData()
