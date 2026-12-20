@@ -1,0 +1,32 @@
+@host = http://localhost:5293
+
+### GET /api/songs - list all songs
+GET {{host}}/api/songs
+Accept: application/json
+
+### GET /api/songs/{id} - get one song (use an existing ID; 404 if missing)
+GET {{host}}/api/songs/1
+Accept: application/json
+
+### POST /api/songs - create a song (ID_SONG is generated; PLAYS defaults to 0)
+POST {{host}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "Sample Song",
+  "songPath": "~/SongFiles/sample.mp3",
+  "plays": 0
+}
+
+### PUT /api/songs/{id} - update a song (204, 400 or 404)
+PUT {{host}}/api/songs/1
+Content-Type: application/json
+
+{
+  "songName": "Updated Song",
+  "songPath": "~/SongFiles/updated.mp3",
+  "plays": 25
+}
+
+### DELETE /api/songs/{id} - delete a song (204 or 404)
+DELETE {{host}}/api/songs/1
